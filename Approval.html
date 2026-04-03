@@ -90,6 +90,10 @@ textarea.comment:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,1
   <div class="loading-spinner"></div>
   <div class="loading-text">申請データを読み込み中...</div>
 </div>
+<div class="loading-overlay hidden" id="processingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">承認処理中・メール送信中...</div>
+</div>
 <div id="errorArea" style="display:none"></div>
 <div class="page" id="mainContent">
   <div class="role-banner" id="roleBanner">
@@ -187,12 +191,15 @@ function executeAction(){
   var d=pendingDecision;pendingDecision=null;closeConfirm();if(!d)return;
   var c=document.getElementById('commentField').value.trim();
   var bA=document.getElementById('btnApprove'),bR=document.getElementById('btnReject');
+  var po=document.getElementById('processingOverlay');
   bA.classList.add('loading');bR.classList.add('loading');
+  po.classList.remove('hidden');
   google.script.run.withSuccessHandler(function(r){
+    po.classList.add('hidden');
     bA.classList.remove('loading');bR.classList.remove('loading');
     showResult(r.success?(d==='approve'?'✅':'❌'):'⚠️',r.success?(d==='approve'?'処理完了':'否決完了'):'エラー',r.message);
     if(r.success){var a=document.getElementById('actionArea');a.style.opacity='.4';a.style.pointerEvents='none';}
-  }).withFailureHandler(function(err){bA.classList.remove('loading');bR.classList.remove('loading');showResult('⚠️','エラー',err.message||'処理に失敗しました。');}).processApproval(ROW,TOKEN,ROLE,HONBU,d,c);
+  }).withFailureHandler(function(err){po.classList.add('hidden');bA.classList.remove('loading');bR.classList.remove('loading');showResult('⚠️','エラー',err.message||'処理に失敗しました。');}).processApproval(ROW,TOKEN,ROLE,HONBU,d,c);
 }
 function showResult(i,t,m){setText('rIcon',i);setText('rTitle',t);setText('rDesc',m);document.getElementById('resultModal').classList.add('show');}
 function setText(id,t){var e=document.getElementById(id);if(e)e.textContent=t||'';}
