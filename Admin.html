@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>押なつ時承認（管理用）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1a3557;--navy2:#274872;--accent:#2e7de1;--bg:#f0f4fa;--card:#fff;--border:#ccd6e8;--text:#1e2d42;--muted:#6b7c97;--green:#1a5745;--error:#e25c3a}
+body{font-family:'Noto Sans JP',Meiryo,sans-serif;background:var(--bg);color:var(--text);font-size:16px;min-height:100vh;padding-bottom:60px}
+header{background:var(--navy);padding:0 16px;display:flex;align-items:center;gap:10px;height:56px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+header .logo{width:30px;height:30px;border:2px solid rgba(255,255,255,.55);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+header h1{color:#fff;font-size:16px;font-weight:700;letter-spacing:.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-manual{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:6px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;transition:.15s;flex-shrink:0}
+.btn-manual:hover{background:rgba(255,255,255,.25)}
+.user-pill{margin-left:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);font-size:12px;padding:4px 12px;border-radius:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.page{max-width:1200px;margin:24px auto;padding:0 12px}
+.top-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:16px;color:var(--accent);text-decoration:none;font-weight:500;cursor:pointer}
+.ext-link{display:inline-flex;align-items:center;gap:6px;font-size:16px;color:#fff;background:var(--green);padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700;transition:.15s;white-space:nowrap}
+.ext-link:hover{background:#236b58}
+.page-title{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.page-sub{font-size:16px;color:var(--muted);margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--border);line-height:1.6}
+.stats-row{display:flex;gap:12px;margin-bottom:20px}
+.stat-card{flex:1;background:var(--card);border-radius:10px;padding:16px;box-shadow:0 2px 10px rgba(26,53,87,.06);border:1.5px solid var(--border)}
+.stat-card .stat-label{font-size:16px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.stat-card .stat-value{font-size:28px;font-weight:700;color:var(--navy)}
+.stat-card.highlight{border-color:var(--green);background:linear-gradient(135deg,#f7fdf9,#edf8f2)}
+.stat-card.highlight .stat-value{color:var(--green)}
+.stamper-section{background:var(--card);border-radius:10px;padding:16px 18px;margin-bottom:20px;box-shadow:0 2px 10px rgba(26,53,87,.06);border:1.5px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stamper-section label{font-size:16px;font-weight:700;color:var(--text);white-space:nowrap}
+.stamper-section input{height:44px;border:1.5px solid var(--border);border-radius:6px;padding:0 12px;font-size:16px;font-family:inherit;color:var(--text);background:#eef2f8;flex:1;min-width:160px;max-width:260px;outline:none}
+.auto-tag{font-size:16px;background:#e8f4ec;color:#1a5745;padding:3px 10px;border-radius:10px;font-weight:700}
+.honbu-group{margin-bottom:24px}
+.honbu-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 18px;font-size:16px;font-weight:700;border-radius:10px 10px 0 0;display:flex;align-items:center;gap:10px}
+.honbu-header .count-badge{background:rgba(255,255,255,.2);padding:3px 12px;border-radius:12px;font-size:16px}
+.app-table-wrap{background:var(--card);border-radius:0 0 10px 10px;box-shadow:0 2px 14px rgba(26,53,87,.08);overflow-x:auto;border:1px solid var(--border);border-top:none;-webkit-overflow-scrolling:touch}
+.app-table{width:100%;border-collapse:collapse;font-size:16px;min-width:950px}
+.app-table thead th{background:#f7f9fc;font-size:16px;font-weight:700;color:var(--muted);padding:10px 12px;text-align:left;white-space:nowrap;border-bottom:1.5px solid var(--border);position:sticky;top:0}
+.app-table tbody tr{border-bottom:1px solid #eef1f7;transition:background .1s}
+.app-table tbody tr:hover{background:#f7f9fc}
+.app-table tbody td{padding:10px 12px;vertical-align:middle;line-height:1.4}
+.cell-no{font-weight:700;color:var(--navy);white-space:nowrap}
+.cell-title{min-width:180px;max-width:320px;line-height:1.5;word-break:break-word;white-space:normal}
+.cell-nowrap{white-space:nowrap}
+.cell-date{font-size:16px;color:var(--muted);white-space:nowrap}
+.btn-stamp{height:36px;padding:0 16px;border:none;border-radius:6px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--green);color:#fff;transition:.15s;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.btn-stamp:hover{background:#236b58}
+.btn-stamp:disabled{opacity:.5;pointer-events:none}
+.btn-stamp.done{background:#e8f4ec;color:var(--green);pointer-events:none}
+.empty-state{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty-state .icon{font-size:48px;margin-bottom:14px}
+.empty-state h3{font-size:20px;font-weight:700;margin-bottom:6px;color:var(--navy)}
+.empty-state p{font-size:16px}
+.loading-container{text-align:center;padding:48px 20px}
+.loading-spinner{width:36px;height:36px;border:4px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:16px;color:var(--muted)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:12px;padding:24px 20px;max-width:500px;width:100%;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.22);animation:mIn .2s ease-out}
+@keyframes mIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal .icon{font-size:44px;margin-bottom:10px}
+.modal h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.modal p{font-size:16px;color:var(--muted);line-height:1.65}
+.modal-btns{display:flex;gap:10px;margin-top:18px}
+.modal-btns .btn{flex:1;height:44px;border-radius:7px;border:none;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn-ok{background:var(--green);color:#fff}
+.btn-cancel{background:#eef2f8;color:var(--muted)}
+.detail-table{width:100%;border-collapse:collapse;font-size:16px;text-align:left;margin:14px 0}
+.detail-table tr{border-bottom:1px solid #eef1f7}
+.detail-table td:first-child{background:#f7f9fc;font-weight:700;color:var(--muted);padding:8px 12px;white-space:nowrap;width:1%}
+.detail-table td:last-child{padding:8px 12px;word-break:break-word}
+@media(max-width:580px){
+  .stats-row{flex-direction:column}
+  .stamper-section{flex-direction:column;align-items:flex-start}
+  .stamper-section input{max-width:100%;width:100%}
+  .user-pill{max-width:130px;font-size:11px}
+  .top-row{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🔑</div>
+  <h1>押なつ時承認（管理用）</h1>
+  <a class="btn-manual" href="https://drive.google.com/drive/folders/1jEbOVN9bt3AQUOzIMAhV_xeU7zJz7S34" target="_blank">📖 利用マニュアル</a>
+  <div class="user-pill"><?= userEmail ?></div>
+</header>
+<div class="page">
+  <div class="top-row">
+    <a class="back-link" href="javascript:void(0)" onclick="goTop()">← トップに戻る</a>
+    <a class="ext-link" href="https://docs.google.com/spreadsheets/d/1AMhQdEbdD3sscEagw2wJnegQdjAXT0s6Hs5zwu8ChNI/edit?gid=156269254#gid=156269254" target="_blank">📋 社印押なつ簿（公印管理簿）を開く</a>
+  </div>
+  <div class="page-title">押なつ時承認 管理画面</div>
+  <div class="page-sub">承認完了済みで押なつ年月日（B列）が未入力の申請をリストアップしています。</div>
+  <div class="stamper-section">
+    <label>🖊 保管者印（氏名）：</label>
+    <input type="text" id="stamperName" value="" readonly>
+    <span class="auto-tag" id="autoTag">自動取得</span>
+  </div>
+  <div class="stats-row" id="statsRow" style="display:none">
+    <div class="stat-card highlight"><div class="stat-label">未処理件数（合計）</div><div class="stat-value" id="totalCount">0</div></div>
+    <div class="stat-card"><div class="stat-label">シート数</div><div class="stat-value" id="honbuCount">0</div></div>
+  </div>
+  <div id="content"><div class="loading-container"><div class="loading-spinner"></div><div class="loading-text">データを読み込み中...</div></div></div>
+</div>
+<div class="modal-overlay" id="confirmModal"><div class="modal">
+  <div class="icon">🖊</div><h3>保管者印を記録しますか？</h3>
+  <table class="detail-table" id="confirmDetail"></table>
+  <p id="confirmStamper"></p>
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeConfirmModal()">キャンセル</button><button class="btn btn-ok" onclick="executeStamp()">記録する</button></div>
+</div></div>
+<div class="modal-overlay" id="resultModal"><div class="modal">
+  <div class="icon" id="rIcon"></div><h3 id="rTitle"></h3><p id="rDesc"></p>
+  <div class="modal-btns"><button class="btn btn-cancel" onclick="closeResultModal()">閉じる</button></div>
+</div></div>
+<script>
+var pendingStamp=null;
+(function init(){
+  google.script.run.withSuccessHandler(function(info){
+    if(info&&info.name){document.getElementById('stamperName').value=info.name;}
+    else{var el=document.getElementById('stamperName');el.removeAttribute('readonly');el.placeholder='氏名を入力';document.getElementById('autoTag').textContent='手動入力';document.getElementById('autoTag').style.background='#fff3e0';document.getElementById('autoTag').style.color='#e65100';}
+  }).getUserInfoByEmail('<?= userEmail ?>');
+  google.script.run.withSuccessHandler(function(res){
+    if(!res.success){document.getElementById('content').innerHTML='<div class="empty-state"><div class="icon">⚠️</div><h3>エラー</h3><p>'+esc(res.message)+'</p></div>';return;}
+    renderApplications(res.data);
+  }).withFailureHandler(function(err){document.getElementById('content').innerHTML='<div class="empty-state"><div class="icon">⚠️</div><h3>エラー</h3><p>'+esc(err.message||'読み込み失敗')+'</p></div>';}).getPendingStampApplications();
+})();
+function renderApplications(data){
+  var keys=Object.keys(data);
+  if(!keys.length){document.getElementById('content').innerHTML='<div class="empty-state"><div class="icon">✅</div><h3>未処理の申請はありません</h3><p>すべての承認済み申請に押なつ年月日が記録済みです。</p></div>';document.getElementById('statsRow').style.display='none';return;}
+  var total=0;keys.forEach(function(k){total+=data[k].length;});
+  document.getElementById('totalCount').textContent=total;document.getElementById('honbuCount').textContent=keys.length;document.getElementById('statsRow').style.display='flex';
+  var html='';
+  keys.forEach(function(honbu){var items=data[honbu];
+    html+='<div class="honbu-group"><div class="honbu-header">'+esc(honbu)+'<span class="count-badge">'+items.length+'件</span></div>';
+    html+='<div class="app-table-wrap"><table class="app-table"><thead><tr><th>押なつ番号</th><th>件名</th><th>種類</th><th>あて先</th><th>所属</th><th>氏名</th><th>依頼日</th><th>操作</th></tr></thead><tbody>';
+    items.forEach(function(item){
+      var ts=String(item.E||'').split(',').map(function(s){return s.trim();}).filter(Boolean).join(', ');
+      if(ts.length>20)ts=ts.substring(0,20)+'…';
+      html+='<tr id="row-'+ea(honbu)+'-'+item.row+'"><td class="cell-no">'+esc(item.A)+'</td><td class="cell-title">'+esc(item.D)+'</td><td>'+esc(ts)+'</td><td class="cell-nowrap">'+esc(item.F)+'</td><td class="cell-nowrap">'+esc(item.I)+'</td><td class="cell-nowrap">'+esc(item.J)+'</td><td class="cell-date">'+esc(item.requestDate)+'</td><td><button class="btn-stamp" onclick="confirmStamp(\''+ea(honbu)+'\','+item.row+',\''+ea(item.A)+'\',\''+ea(item.D)+'\')">🖊 確認</button></td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+  });
+  document.getElementById('content').innerHTML=html;
+}
+function confirmStamp(honbu,row,appNo,title){var sn=document.getElementById('stamperName').value.trim();if(!sn){alert('保管者印（氏名）を入力してください。');return;}pendingStamp={honbu:honbu,row:row};document.getElementById('confirmDetail').innerHTML='<tr><td>押なつ番号</td><td>'+esc(appNo)+'</td></tr><tr><td>件名</td><td>'+esc(title)+'</td></tr><tr><td>本部</td><td>'+esc(honbu)+'</td></tr><tr><td>保管者印</td><td><strong>'+esc(sn)+'</strong></td></tr>';document.getElementById('confirmStamper').textContent='押なつ年月日（B列）に現在の日時が記録されます。';document.getElementById('confirmModal').classList.add('show');}
+function closeConfirmModal(){document.getElementById('confirmModal').classList.remove('show');pendingStamp=null;}
+function executeStamp(){if(!pendingStamp)return;var info=pendingStamp,sn=document.getElementById('stamperName').value.trim();pendingStamp=null;closeConfirmModal();var rowEl=document.getElementById('row-'+info.honbu+'-'+info.row);if(rowEl){var b=rowEl.querySelector('.btn-stamp');if(b){b.disabled=true;b.textContent='処理中...';}}
+  google.script.run.withSuccessHandler(function(res){if(res.success){showResult('✅','記録完了',res.message);if(rowEl){var b=rowEl.querySelector('.btn-stamp');if(b){b.className='btn-stamp done';b.textContent='✅ 記録済';}rowEl.style.opacity='0.5';}var c=parseInt(document.getElementById('totalCount').textContent)||0;if(c>0)document.getElementById('totalCount').textContent=c-1;}else{showResult('⚠️','エラー',res.message);if(rowEl){var b=rowEl.querySelector('.btn-stamp');if(b){b.disabled=false;b.textContent='🖊 確認';}}}}).withFailureHandler(function(err){showResult('⚠️','エラー',err.message||'処理失敗');if(rowEl){var b=rowEl.querySelector('.btn-stamp');if(b){b.disabled=false;b.textContent='🖊 確認';}}}).stampApplication(info.honbu,info.row,sn);}
+function showResult(i,t,m){document.getElementById('rIcon').textContent=i;document.getElementById('rTitle').textContent=t;document.getElementById('rDesc').textContent=m;document.getElementById('resultModal').classList.add('show');}
+function closeResultModal(){document.getElementById('resultModal').classList.remove('show');}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function ea(s){return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'\\"');}
+function goTop(){google.script.run.withSuccessHandler(function(u){window.top.location.href=u+'?action=top';}).withFailureHandler(function(){window.top.location.href=window.location.href.split('?')[0]+'?action=top';}).getWebAppUrl();}
+</script>
+</body>
+</html>

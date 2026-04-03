@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>押なつ申請フォーム</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1a3557;--navy2:#274872;--accent:#2e7de1;--bg:#f0f4fa;--card:#fff;--border:#ccd6e8;--text:#1e2d42;--muted:#6b7c97;--error:#e25c3a}
+body{font-family:'Noto Sans JP',Meiryo,sans-serif;background:var(--bg);color:var(--text);font-size:16px;min-height:100vh;padding-bottom:60px}
+header{background:var(--navy);padding:0 16px;display:flex;align-items:center;gap:10px;height:56px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+header .logo{width:30px;height:30px;border:2px solid rgba(255,255,255,.55);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+header h1{color:#fff;font-size:16px;font-weight:700;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-manual{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:6px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;transition:.15s;flex-shrink:0}
+.btn-manual:hover{background:rgba(255,255,255,.25)}
+.user-pill{margin-left:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);font-size:12px;padding:4px 12px;border-radius:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.page{max-width:760px;margin:24px auto;padding:0 12px}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:16px;color:var(--accent);text-decoration:none;font-weight:500;margin-bottom:12px;cursor:pointer}
+.page-title{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--border)}
+.card{background:var(--card);border-radius:10px;box-shadow:0 2px 14px rgba(26,53,87,.08);overflow:hidden;margin-bottom:16px}
+.card-head{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:14px 18px;font-size:16px;font-weight:700;letter-spacing:.6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-body{padding:18px 18px 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.grid .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:16px;font-weight:700;color:var(--muted);letter-spacing:.3px}
+.field label .req{color:var(--error);margin-left:2px}
+.field-hint{font-size:16px;color:var(--muted);line-height:1.5;margin-top:2px}
+.field input,.field select{height:44px;border:1.5px solid var(--border);border-radius:6px;padding:0 12px;font-size:16px;font-family:inherit;color:var(--text);background:#fafcff;outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,125,225,.12);background:#fff}
+.field input[readonly]{background:#eef2f8;color:var(--muted);cursor:default}
+.field input.err,.field select.err{border-color:var(--error)}
+.doc-rows{display:flex;flex-direction:column;gap:10px}
+.doc-rows.err .doc-row:first-child .doc-type{border-color:var(--error)}
+.doc-row{display:flex;gap:10px;align-items:center}
+.doc-row .doc-num{font-size:16px;font-weight:700;color:var(--muted);min-width:24px;text-align:center;flex-shrink:0}
+.doc-row .doc-type{flex:1;height:44px;border:1.5px solid var(--border);border-radius:6px;padding:0 12px;font-size:16px;font-family:inherit;color:var(--text);background:#fafcff;outline:none}
+.doc-row .doc-type:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,125,225,.12)}
+.doc-row .doc-other{flex:1;height:44px;border:1.5px solid var(--border);border-radius:6px;padding:0 12px;font-size:16px;font-family:inherit;color:var(--text);background:#fff;outline:none;display:none}
+.doc-row .doc-other.show{display:block}
+.doc-row .doc-qty{width:80px;flex-shrink:0;height:44px;border:1.5px solid var(--border);border-radius:6px;padding:0 8px;font-size:16px;font-family:inherit;color:var(--text);background:#fafcff;outline:none;text-align:center}
+.doc-row .doc-qty:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,125,225,.12)}
+.doc-row .qty-label{font-size:16px;color:var(--muted);flex-shrink:0}
+.doc-hint{font-size:16px;color:var(--muted);margin-top:6px}
+.atesaki-wrap{display:flex;flex-direction:column;gap:6px}
+.atesaki-wrap select{height:44px;border:1.5px solid var(--border);border-radius:6px;padding:0 12px;font-size:16px;font-family:inherit;color:var(--text);background:#fafcff;outline:none;width:100%}
+.atesaki-wrap input{height:40px;border:1.5px solid var(--border);border-radius:5px;padding:0 10px;font-size:16px;font-family:inherit;color:var(--muted);background:#fff;outline:none;width:100%}
+.atesaki-wrap input:not(:disabled){color:var(--text)}
+.atesaki-wrap input:disabled{background:#f3f5fa;cursor:default}
+.atesaki-wrap .hint{font-size:16px;color:var(--muted)}
+.atesaki-wrap.err select{border-color:var(--error)}
+.auto-badge{display:inline-block;background:#e8f4ec;color:#1a5745;font-size:16px;font-weight:700;padding:2px 10px;border-radius:10px;margin-left:6px}
+.btn-row{display:flex;justify-content:flex-end;gap:12px;padding:14px 18px 18px;border-top:1px solid var(--border)}
+.btn{height:48px;padding:0 28px;border:none;border-radius:7px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 3px 12px rgba(26,53,87,.28)}
+.btn-primary:hover{background:var(--navy2)}
+.btn-primary.loading{opacity:.65;pointer-events:none}
+.btn-primary.loading::after{content:'';display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;margin-left:8px;animation:spin .6s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--border)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:12px;padding:28px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.22);animation:mIn .2s ease-out}
+@keyframes mIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal .icon{font-size:44px;margin-bottom:12px}
+.modal h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.modal p{font-size:16px;color:var(--muted);line-height:1.7}
+.modal .btn{margin-top:22px;width:100%}
+.loading-overlay{display:none;position:fixed;inset:0;background:rgba(240,244,250,.85);z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.loading-overlay.show{display:flex}
+.loading-spinner{width:40px;height:40px;border:4px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+.loading-text{font-size:16px;color:var(--muted);font-weight:500}
+@media(max-width:580px){
+  .grid{grid-template-columns:1fr}
+  .card-body,.btn-row{padding:14px}
+  header{padding:0 12px}
+  .page{padding:0 8px;margin:16px auto}
+  .page-title{font-size:20px}
+  .user-pill{max-width:130px;font-size:11px}
+  .doc-row{flex-wrap:wrap}
+  .doc-row .doc-type{min-width:0}
+  .doc-row .doc-other{min-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="loading-overlay" id="loadingOverlay"><div class="loading-spinner"></div><div class="loading-text">ユーザー情報を取得中...</div></div>
+<header>
+  <div class="logo">押</div>
+  <h1>押なつ申請ワークフロー</h1>
+  <a class="btn-manual" href="https://drive.google.com/drive/folders/1jEbOVN9bt3AQUOzIMAhV_xeU7zJz7S34" target="_blank">📖 利用マニュアル</a>
+  <div class="user-pill"><?= userEmail ?></div>
+</header>
+<div class="page">
+  <a class="back-link" href="javascript:void(0)" onclick="goTop()">← トップに戻る</a>
+  <div class="page-title">押なつ申請フォーム</div>
+  <form id="appForm" onsubmit="return false">
+    <div class="card">
+      <div class="card-head">📋 申請基本情報</div>
+      <div class="card-body"><div class="grid">
+        <div class="field"><label>押なつ番号</label><input type="text" id="fA" value="申請後に自動で設定されます" readonly tabindex="-1"></div>
+        <div class="field"><label>記番号</label><input type="text" id="fC" placeholder="例: AB12345"></div>
+        <div class="field full">
+          <label>件名<span class="req">*</span></label>
+          <input type="text" id="fD" placeholder="申請の件名を入力" required>
+          <div class="field-hint">※件名番号がない場合でも、申請の内容が分かるように記載してください</div>
+        </div>
+        <div class="field full">
+          <label>書類の種類と部数<span class="req">*</span></label>
+          <div class="doc-rows" id="docRows">
+            <div class="doc-row" id="docRow0">
+              <span class="doc-num">1</span>
+              <select class="doc-type" id="docType0" onchange="onDocTypeChange(0)"><option value="">書類を選択</option><option value="業務実施計画書">業務実施計画書</option><option value="受託業務実施責任者届">受託業務実施責任者届</option><option value="実施計画書">実施計画書</option><option value="作業員名簿">作業員名簿</option><option value="報告書">報告書</option><option value="__other__">その他（直接入力）</option></select>
+              <input type="text" class="doc-other" id="docOther0" placeholder="書類名を入力">
+              <select class="doc-qty" id="docQty0"></select>
+              <span class="qty-label">部</span>
+            </div>
+            <div class="doc-row" id="docRow1">
+              <span class="doc-num">2</span>
+              <select class="doc-type" id="docType1" onchange="onDocTypeChange(1)"><option value="">（追加する場合は選択）</option><option value="業務実施計画書">業務実施計画書</option><option value="受託業務実施責任者届">受託業務実施責任者届</option><option value="実施計画書">実施計画書</option><option value="作業員名簿">作業員名簿</option><option value="報告書">報告書</option><option value="__other__">その他（直接入力）</option></select>
+              <input type="text" class="doc-other" id="docOther1" placeholder="書類名を入力">
+              <select class="doc-qty" id="docQty1"></select>
+              <span class="qty-label">部</span>
+            </div>
+            <div class="doc-row" id="docRow2">
+              <span class="doc-num">3</span>
+              <select class="doc-type" id="docType2" onchange="onDocTypeChange(2)"><option value="">（追加する場合は選択）</option><option value="業務実施計画書">業務実施計画書</option><option value="受託業務実施責任者届">受託業務実施責任者届</option><option value="実施計画書">実施計画書</option><option value="作業員名簿">作業員名簿</option><option value="報告書">報告書</option><option value="__other__">その他（直接入力）</option></select>
+              <input type="text" class="doc-other" id="docOther2" placeholder="書類名を入力">
+              <select class="doc-qty" id="docQty2"></select>
+              <span class="qty-label">部</span>
+            </div>
+          </div>
+          <div class="doc-hint">※ 1行目は必須。2・3行目は必要な場合のみ選択してください。</div>
+        </div>
+        <div class="field full">
+          <label>あて先<span class="req">*</span></label>
+          <div class="atesaki-wrap" id="atesakiWrap">
+            <select id="atesakiSelect" onchange="onAtesakiSelect()">
+              <option value="">選択してください</option>
+              <option>東京電力HD</option><option>東京電力PG</option><option>東京電力RP</option>
+              <option>日本原燃</option><option>電源開発</option><option>NUMO</option><option>JAEA</option>
+              <option value="__other__">その他（直接入力）</option>
+            </select>
+            <input type="text" id="atesakiOther" placeholder="あて先を直接入力" disabled>
+            <span class="hint">※ 上記にない場合は「その他」を選択</span>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <div class="card">
+      <div class="card-head">👤 申請者情報 <span class="auto-badge" id="autoBadge" style="display:none">自動取得</span></div>
+      <div class="card-body"><div class="grid">
+        <div class="field"><label>本部</label><input type="text" id="fHonbu" value="取得中..." readonly></div>
+        <div class="field"><label>所属</label><input type="text" id="fI" value="取得中..." readonly></div>
+        <div class="field"><label>氏名</label><input type="text" id="fJ" value="取得中..." readonly></div>
+      </div>
+      <input type="hidden" id="fSheetName" value="">
+      <div id="userInfoError" style="display:none;color:#e25c3a;font-size:16px;margin-top:10px;font-weight:500"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">✅ 承認者情報</div>
+      <div class="card-body"><div class="grid">
+        <div class="field"><label>GM<span class="req">*</span></label><select id="fK" required disabled><option value="">読み込み中...</option></select></div>
+        <div class="field"><label>部長<span class="req">*</span></label><select id="fL" required disabled><option value="">読み込み中...</option></select></div>
+      </div></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-ghost" onclick="resetForm()">リセット</button>
+      <button type="button" class="btn btn-primary" id="submitBtn" onclick="submitForm()">申請を送信 →</button>
+    </div>
+  </form>
+</div>
+<div class="modal-overlay" id="modal"><div class="modal">
+  <div class="icon" id="mIcon">✅</div><h3 id="mTitle"></h3><p id="mMsg"></p>
+  <button class="btn btn-primary" id="modalBtn" onclick="closeModal()">閉じる</button>
+</div></div>
+<script>
+(function initQty(){for(var i=0;i<3;i++){var s=document.getElementById('docQty'+i);for(var n=1;n<=20;n++){var o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o);}}})();
+function onDocTypeChange(idx){var sel=document.getElementById('docType'+idx),oth=document.getElementById('docOther'+idx);document.getElementById('docRows').classList.remove('err');if(sel.value==='__other__'){oth.classList.add('show');oth.focus();}else{oth.classList.remove('show');oth.value='';}}
+function getDocValues(){var types=[],qtys=[];for(var i=0;i<3;i++){var sel=document.getElementById('docType'+i),q=document.getElementById('docQty'+i).value,v=sel.value;if(!v) continue;if(v==='__other__'){v=document.getElementById('docOther'+i).value.trim();if(!v) continue;}types.push(v);qtys.push(q);}return {E:types.join(', '),G:qtys.join(', ')};}
+var autoUserInfo=null;
+(function init(){
+  var ov=document.getElementById('loadingOverlay');ov.classList.add('show');
+  google.script.run.withSuccessHandler(function(info){
+    ov.classList.remove('show');
+    if(info&&info.name){autoUserInfo=info;document.getElementById('fHonbu').value=info.honbu||info.dept;document.getElementById('fI').value=info.dept;document.getElementById('fJ').value=info.name;document.getElementById('fSheetName').value=info.sheetName;document.getElementById('autoBadge').style.display='inline-block';loadApprovers(info.dept);}
+    else{document.getElementById('fHonbu').value='';document.getElementById('fI').value='';document.getElementById('fJ').value='';document.getElementById('userInfoError').style.display='block';document.getElementById('userInfoError').textContent='⚠ Gmailアドレスが電話帳に見つかりません。管理者にお問い合わせください。';rs('fK','（取得不可）',true);rs('fL','（取得不可）',true);}
+  }).withFailureHandler(function(err){ov.classList.remove('show');document.getElementById('fHonbu').value='';document.getElementById('fI').value='';document.getElementById('fJ').value='';document.getElementById('userInfoError').style.display='block';document.getElementById('userInfoError').textContent='⚠ 取得エラー: '+(err.message||'');}).getUserInfoByEmail('<?= userEmail ?>');
+})();
+function loadApprovers(dept){if(!dept) return;rs('fK','読み込み中...',true);rs('fL','読み込み中...',true);google.script.run.withSuccessHandler(function(l){fs('fK',l,'GMを選択');}).withFailureHandler(function(){rs('fK','（取得エラー）',true);}).getPersonList(dept,'gm');google.script.run.withSuccessHandler(function(l){fs('fL',l,'部長を選択');}).withFailureHandler(function(){rs('fL','（取得エラー）',true);}).getPersonList(dept,'bucho');}
+function onAtesakiSelect(){var s=document.getElementById('atesakiSelect'),inp=document.getElementById('atesakiOther');document.getElementById('atesakiWrap').classList.remove('err');if(s.value==='__other__'){inp.disabled=false;inp.focus();inp.value='';}else{inp.disabled=true;inp.value='';}}
+function getAtesakiValue(){var s=document.getElementById('atesakiSelect');return s.value==='__other__'?document.getElementById('atesakiOther').value.trim():s.value;}
+function fs(id,list,ph){var s=document.getElementById(id);if(!list||!list.length){s.innerHTML='<option value="">（該当者なし）</option>';s.disabled=true;return;}s.innerHTML='<option value="">'+esc(ph)+'</option>'+list.map(function(p){return'<option value="'+esc(p.name)+'">'+esc(p.name)+(p.position?'（'+esc(p.position)+'）':'')+'</option>';}).join('');s.disabled=false;}
+function rs(id,ph,d){var s=document.getElementById(id);s.innerHTML='<option value="">'+esc(ph)+'</option>';s.disabled=d;}
+function validateForm(){
+  var ok=true;
+  ['fHonbu','fI','fJ'].forEach(function(id){var e=document.getElementById(id);if(!e.value.trim()||e.value==='取得中...'){e.classList.add('err');ok=false;}else e.classList.remove('err');});
+  var fD=document.getElementById('fD');if(!fD.value.trim()){fD.classList.add('err');ok=false;}else fD.classList.remove('err');
+  ['fK','fL'].forEach(function(id){var e=document.getElementById(id);if(!e.value.trim()){e.classList.add('err');ok=false;}else e.classList.remove('err');});
+  var dv=getDocValues();if(!dv.E){document.getElementById('docRows').classList.add('err');ok=false;}else document.getElementById('docRows').classList.remove('err');
+  for(var i=0;i<3;i++){if(document.getElementById('docType'+i).value==='__other__'&&!document.getElementById('docOther'+i).value.trim()){document.getElementById('docRows').classList.add('err');ok=false;break;}}
+  if(!getAtesakiValue()){document.getElementById('atesakiWrap').classList.add('err');ok=false;}else document.getElementById('atesakiWrap').classList.remove('err');
+  return ok;
+}
+function submitForm(){
+  if(!validateForm()){showModal('❌','入力エラー','必須項目をすべて入力してください。');return;}
+  var btn=document.getElementById('submitBtn');btn.classList.add('loading');btn.textContent='送信中...';
+  var dv=getDocValues();
+  var fd={A:'',B:'',C:val('fC'),D:val('fD'),E:dv.E,F:getAtesakiValue(),G:dv.G,H:'',I:val('fI'),J:val('fJ'),K:val('fK'),L:val('fL'),honbu:val('fHonbu'),sheetName:val('fSheetName')};
+  google.script.run.withSuccessHandler(function(r){btn.classList.remove('loading');btn.textContent='申請を送信 →';if(r.success){lockForm();showModal('✅','申請完了',r.message,true);}else{showModal('❌','エラー',r.message,false);}}).withFailureHandler(function(err){btn.classList.remove('loading');btn.textContent='申請を送信 →';showModal('❌','エラー',err.message||'送信失敗',false);}).submitApplication(fd);
+}
+function val(id){return document.getElementById(id).value.trim();}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function resetForm(){document.getElementById('fC').value='';document.getElementById('fD').value='';document.getElementById('atesakiSelect').selectedIndex=0;document.getElementById('atesakiOther').disabled=true;document.getElementById('atesakiOther').value='';document.querySelectorAll('.err').forEach(function(e){e.classList.remove('err');});for(var i=0;i<3;i++){document.getElementById('docType'+i).selectedIndex=0;document.getElementById('docOther'+i).classList.remove('show');document.getElementById('docOther'+i).value='';document.getElementById('docQty'+i).selectedIndex=0;}var fK=document.getElementById('fK'),fL=document.getElementById('fL');if(fK.options.length>0)fK.selectedIndex=0;if(fL.options.length>0)fL.selectedIndex=0;}
+var formSubmitted=false;
+function lockForm(){formSubmitted=true;document.querySelectorAll('#appForm input,#appForm select,#appForm textarea').forEach(function(e){e.disabled=true;});document.getElementById('submitBtn').style.display='none';document.getElementById('appForm').querySelector('.btn-ghost').style.display='none';}
+function showModal(i,t,m,success){document.getElementById('mIcon').textContent=i;document.getElementById('mTitle').textContent=t;document.getElementById('mMsg').textContent=m;var btn=document.getElementById('modalBtn');if(success){btn.textContent='トップに戻る';btn.onclick=function(){goTop();};}else{btn.textContent='閉じる';btn.onclick=function(){closeModal();};}document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+function goTop(){google.script.run.withSuccessHandler(function(u){window.top.location.href=u+'?action=top';}).withFailureHandler(function(){window.top.location.href=window.location.href.split('?')[0]+'?action=top';}).getWebAppUrl();}
+</script>
+</body>
+</html>

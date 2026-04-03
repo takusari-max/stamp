@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>押なつ申請ワークフロー</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1a3557;--navy2:#274872;--accent:#2e7de1;--bg:#f0f4fa;--card:#fff;--border:#ccd6e8;--text:#1e2d42;--muted:#6b7c97;--green:#1a5745;--warn:#c77600}
+body{font-family:'Noto Sans JP',Meiryo,sans-serif;background:var(--bg);color:var(--text);font-size:16px;min-height:100vh}
+header{background:var(--navy);padding:0 16px;display:flex;align-items:center;gap:10px;height:56px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+header .logo{width:30px;height:30px;border:2px solid rgba(255,255,255,.55);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+header h1{color:#fff;font-size:16px;font-weight:700;letter-spacing:.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-manual{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:6px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;transition:.15s;flex-shrink:0}
+.btn-manual:hover{background:rgba(255,255,255,.25)}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.user-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);font-size:12px;padding:4px 12px;border-radius:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.btn-test{background:rgba(255,180,0,.9);color:#1a1a1a;font-size:14px;font-weight:700;padding:6px 16px;border-radius:6px;border:none;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-family:inherit;transition:.15s}
+.btn-test:hover{background:rgba(255,210,60,1)}
+.page{max-width:800px;margin:0 auto;padding:40px 16px;display:flex;flex-direction:column;align-items:center}
+.page-title{font-size:26px;font-weight:700;color:var(--navy);text-align:center;margin-bottom:8px}
+.page-sub{font-size:16px;color:var(--muted);text-align:center;margin-bottom:32px}
+.menu-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%}
+.menu-card{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(26,53,87,.08);border:1.5px solid var(--border);padding:32px 24px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:14px}
+.menu-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(26,53,87,.15);border-color:var(--accent)}
+.menu-card .icon-circle{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px}
+.menu-card.form-card .icon-circle{background:linear-gradient(135deg,#1a3557,#2e7de1);color:#fff}
+.menu-card.admin-card .icon-circle{background:linear-gradient(135deg,#1a5745,#2ea87a);color:#fff}
+.menu-card h2{font-size:18px;font-weight:700;color:var(--navy);line-height:1.5}
+.menu-card p{font-size:16px;color:var(--muted);line-height:1.6}
+.menu-card .arrow{margin-top:auto;font-size:16px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:4px}
+/* 申請状況セクション - bodyに直接配置・センター */
+.status-section{margin-top:36px;padding:0 60px 40px;box-sizing:border-box}
+.status-header{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.status-card{background:var(--card);border-radius:10px;box-shadow:0 2px 14px rgba(26,53,87,.08);border:1px solid var(--border);overflow:hidden}
+.status-loading{text-align:center;padding:32px 16px;color:var(--muted);font-size:16px}
+.status-empty{text-align:center;padding:32px 16px;color:var(--muted);font-size:16px}
+.status-table{width:100%;border-collapse:collapse;font-size:16px}
+.status-table thead th{background:#f7f9fc;font-size:16px;font-weight:700;color:var(--muted);padding:8px 10px;text-align:left;white-space:nowrap;border-bottom:1.5px solid var(--border)}
+.status-table tbody tr{border-bottom:1px solid #eef1f7;transition:background .1s}
+.status-table tbody tr:last-child{border-bottom:none}
+.status-table tbody tr:hover{background:#f7f9fc}
+.status-table tbody td{padding:8px 10px;vertical-align:middle;line-height:1.4}
+.st-no{font-weight:700;color:var(--navy);white-space:nowrap}
+.st-title{min-width:200px;white-space:normal;word-break:break-word;line-height:1.5}
+.st-date{white-space:nowrap;color:var(--muted);font-size:16px;line-height:1.5}
+.st-date .d-time{font-size:14px;color:#999}
+.st-type{white-space:normal;line-height:1.8}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:16px;font-weight:700;white-space:nowrap}
+.badge-pending{background:#fff3e0;color:var(--warn)}
+.badge-gm{background:#e3f2fd;color:#1565c0}
+.badge-done{background:#e8f4ec;color:var(--green)}
+.badge-reject{background:#fde8e8;color:#c62828}
+.badge-stamp{background:#f3e5f5;color:#6a1b9a}
+.status-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:580px){
+  .menu-cards{grid-template-columns:1fr}
+  .page{padding:32px 12px}
+  .page-title{font-size:22px}
+  .user-pill{max-width:130px;font-size:11px}
+  .status-section{padding:0 12px 24px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">押</div>
+  <h1>押なつ申請ワークフロー</h1>
+  <a class="btn-manual" href="https://drive.google.com/drive/folders/1jEbOVN9bt3AQUOzIMAhV_xeU7zJz7S34" target="_blank">📖 利用マニュアル</a>
+  <div class="header-right">
+    <? if (isTestAdmin) { ?>
+    <button class="btn-test" onclick="goTo('test')">🧪 テスト環境</button>
+    <? } ?>
+    <div class="user-pill"><?= userEmail ?></div>
+  </div>
+</header>
+<div class="page">
+  <div class="page-title">押なつ申請ワークフロー</div>
+  <div class="page-sub">利用するメニューを選択してください</div>
+  <div class="menu-cards">
+    <a class="menu-card form-card" href="javascript:void(0)" onclick="goTo('form')">
+      <div class="icon-circle">📝</div>
+      <h2>押なつ申請フォーム</h2>
+      <p>新しい押なつ申請を作成し、GM・部長の承認フローを開始します。</p>
+      <div class="arrow">申請する →</div>
+    </a>
+    <a class="menu-card admin-card" href="javascript:void(0)" onclick="goTo('admin')">
+      <div class="icon-circle">🔑</div>
+      <h2>押なつ時承認<br>（社会基盤企画総括部 管理用）</h2>
+      <p>承認済み申請の社員保管者印を確認・記録します。</p>
+      <div class="arrow">管理画面へ →</div>
+    </a>
+  </div>
+</div>
+
+<!-- ▶ 自分の申請状況（ページ幅外・フル幅で配置） -->
+<div class="status-section" id="statusSection">
+  <div class="status-header">📊 自分の申請状況</div>
+  <div class="status-card">
+    <div class="status-loading" id="statusLoading">読み込み中...</div>
+    <div id="statusContent" style="display:none"></div>
+  </div>
+</div>
+<script>
+function goTo(a){google.script.run.withSuccessHandler(function(u){window.top.location.href=u+'?action='+a;}).withFailureHandler(function(){window.top.location.href=window.location.href.split('?')[0]+'?action='+a;}).getWebAppUrl();}
+
+function fmtDateHtml(s){
+  if(!s||s==='—') return '—';
+  var m=String(s).match(/(\d{4}\/\d{2}\/\d{2})\s*(\d{2}:\d{2})?/);
+  if(!m) return '—';
+  if(m[2]) return esc(m[1])+'<br><span class="d-time">'+esc(m[2])+'</span>';
+  return esc(m[1]);
+}
+function fmtTypeHtml(s){
+  if(!s) return '';
+  return String(s).split(',').map(function(t){return esc(t.trim());}).filter(Boolean).join('<br>');
+}
+
+(function loadStatus(){
+  google.script.run.withSuccessHandler(function(list){
+    document.getElementById('statusLoading').style.display='none';
+    var el=document.getElementById('statusContent');
+    if(!list||!list.length){el.style.display='block';el.innerHTML='<div class="status-empty">現在表示する申請はありません。</div>';return;}
+    var html='<div class="status-table-wrap"><table class="status-table"><thead><tr><th>番号</th><th>記番号</th><th>件名</th><th>種類</th><th>部数</th><th>ステータス</th><th>申請日</th><th>GM承認</th><th>部長承認</th></tr></thead><tbody>';
+    list.forEach(function(item){
+      html+='<tr><td class="st-no">'+esc(item.A)+'</td><td class="st-no">'+esc(item.C||'')+'</td><td class="st-title">'+esc(item.D)+'</td><td class="st-type">'+fmtTypeHtml(item.E)+'</td><td class="st-type">'+fmtTypeHtml(item.G)+'</td><td>'+badgeHtml(item.status)+'</td><td class="st-date">'+fmtDateHtml(item.requestDate)+'</td><td class="st-date">'+fmtDateHtml(item.gmDate)+'</td><td class="st-date">'+fmtDateHtml(item.buchoDate)+'</td></tr>';
+    });
+    html+='</tbody></table></div>';
+    el.style.display='block';el.innerHTML=html;
+  }).withFailureHandler(function(){
+    document.getElementById('statusLoading').style.display='none';
+    document.getElementById('statusContent').style.display='block';
+    document.getElementById('statusContent').innerHTML='<div class="status-empty">読み込みに失敗しました。</div>';
+  }).getMyApplications('<?= userEmail ?>');
+})();
+
+function badgeHtml(s){
+  var cls='badge-pending';
+  if(s==='GM承認済') cls='badge-gm';
+  else if(s==='承認完了') cls='badge-done';
+  else if(s==='GM否決'||s==='部長否決') cls='badge-reject';
+  return '<span class="badge '+cls+'">'+esc(s)+'</span>';
+}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+</script>
+</body>
+</html>
